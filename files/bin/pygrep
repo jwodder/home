@@ -1,11 +1,3 @@
 #!/bin/bash
-grep --colour -R --include '*.py' \
-    --exclude-dir '.*' \
-    --exclude-dir _build \
-    --exclude-dir branches \
-    --exclude-dir build \
-    --exclude-dir debian \
-    --exclude-dir forks \
-    --exclude-dir target \
-    --exclude-dir venv \
-    "$@" ~/[a-z]*
+export RIPGREP_CONFIG_PATH=$HOME/.config/ripgrep.rc
+rg --type python "$@" ~/[a-z]*
