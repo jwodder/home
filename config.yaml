@@ -195,6 +195,7 @@ dotfiles:
     src: bin/pim
     dst: ~/bin/pim
     chmod: '0755'
+    template: true
   f_bin_pygrep:
     src: bin/pygrep
     dst: ~/bin/pygrep
