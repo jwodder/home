@@ -281,6 +281,15 @@ profiles:
       - f_share_pylinting.cfg
       - f_share_util.gbc
 
+  mail:
+    dotfiles:
+      - f_bin_email
+      - f_mutt_colors
+      - f_mutt_gpg
+      - f_mutt_keys
+      - f_mutt_local
+      - f_mutt_muttrc
+
   macOS:
     include:
       - base
@@ -301,13 +310,7 @@ profiles:
   debian-mail:
     include:
       - debian
-    dotfiles:
-      - f_bin_email
-      - f_mutt_colors
-      - f_mutt_gpg
-      - f_mutt_keys
-      - f_mutt_local
-      - f_mutt_muttrc
+      - mail
 
   arch:
     include:
@@ -325,10 +328,4 @@ profiles:
   arch-mail:
     include:
       - arch
-    dotfiles:
-      - f_bin_email
-      - f_mutt_colors
-      - f_mutt_gpg
-      - f_mutt_keys
-      - f_mutt_local
-      - f_mutt_muttrc
+      - mail
