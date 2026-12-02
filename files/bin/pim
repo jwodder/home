@@ -20,6 +20,18 @@ my @descend = (
 
 # Directories to search no levels down:
 my @skim = ();
+{%@@ elif profile == "arch" or profile == "arch-mail" @@%}
+# Directories to search completely:
+my @descend = (
+    "$ENV{HOME}/work",
+    "$ENV{HOME}/Documents",
+    '/srv/http',
+    "$ENV{HOME}/share",
+    "$ENV{HOME}/bin",
+);
+
+# Directories to search no levels down:
+my @skim = ();
 {%@@ else @@%}
 my @descend = ($ENV{HOME});  # Directories to search completely
 my @skim = ();               # Directories to search no levels down
