@@ -130,9 +130,11 @@ def check_updates() -> str | None:
             return None
         else:
             log.info(" ↳ %s available", quantify(update_qty, "update"))
-            s = quantify(update_qty, "package update") + " available"
+            s = quantify(update_qty, "package update") + " available:\n"
             if update_qty <= MAX_CHECKUPDATES_LINES:
-                s += ":\n" + textwrap.indent(r.stdout, " " * 4)
+                s += textwrap.indent(r.stdout, " " * 4)
+            else:
+                s += "    [Run `checkupdates` to list]"
             return s
 
 
@@ -157,9 +159,11 @@ def check_pacdiff() -> str | None:
             return None
         else:
             log.info(" ↳ %s found", quantify(pacdiff_qty, "pacnew and/or pacsave file"))
-            s = quantify(pacdiff_qty, "pacnew/pacsave file") + " needing attention"
+            s = quantify(pacdiff_qty, "pacnew/pacsave file") + " needing attention:\n"
             if pacdiff_qty <= MAX_PACDIFF_LINES:
-                s += ":\n" + textwrap.indent(r.stdout, " " * 4)
+                s += textwrap.indent(r.stdout, " " * 4)
+            else:
+                s += "    [Run `pacdiff --output` to list]"
             return s
 
 
