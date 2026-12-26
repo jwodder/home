@@ -42,7 +42,7 @@ def main() -> None:
     if not args.package:
         return
     r = subprocess.run(
-        ["pacman", "-Sdd", "--print-format=%n %r %f %s %h", "--", *args.package],
+        ["pacman", "-Sdd", "--print-format=%n %r %a %f %s %h", "--", *args.package],
         stdout=subprocess.PIPE,
         text=True,
         encoding="utf-8",
@@ -56,12 +56,12 @@ def main() -> None:
         outdir = Path(".")
     with requests.Session() as s:
         for line in r.stdout.splitlines():
-            pkgname, repo, fname, size_str, sha_hash = line.split()
+            pkgname, repo, arch, fname, size_str, sha_hash = line.split()
             size = int(size_str)
             outfile = outdir / fname
             print(f"Downloading {repo}/{pkgname} to {outfile} ...", file=sys.stderr)
             with s.get(
-                f"https://archlinux.org/packages/{repo}/x86_64/{pkgname}/download/",
+                f"https://archlinux.org/packages/{repo}/{arch}/{pkgname}/download/",
                 stream=True,
             ) as r:
                 r.raise_for_status()
