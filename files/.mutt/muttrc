@@ -13,7 +13,7 @@ set forward_format="Fwd: %s"
 set forward_quote
 unset help
 set include
-set index_format="%Z %-16.16F  %-40.40s %> %[%Y-%m-%d] %4c"
+set index_format="%Z %-16.16F  %s %> %[%Y-%m-%d] %4c"
 set mail_check=60
 unset markers
 set mime_forward=ask-no
